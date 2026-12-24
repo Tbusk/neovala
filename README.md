@@ -1,5 +1,5 @@
 ## What is NeoVala?
-NeoVala is a fork of the Vala programming language, that is maintained in a way to encourage accelerated progress across the entire ecosystem. 
+NeoVala is a fork of the Vala programming language, that is maintained in a way to encourage accelerated progress across its entire ecosystem. 
 
 NeoVala is a programming language with clear syntax inspired by C, C# and Java; automatic memory management; and modern language features. It compiles to C and produces binaries that run directly with native performance, without needing an interpreter, garbage collector, or any special environment setup. Vala provides excellent interoperability with C, enabling large parts of the existing ecosystem of C libraries to be used seamlessly from NeoVala.
 
