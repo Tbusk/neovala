@@ -40,7 +40,7 @@ bindings generator for access to NeoVala libraries from applications
 written in e.g. C# as the NeoVala parser is written as a library, so that
 all compile-time information is available when generating a binding.
 
-More information about NeoVala is available at [https://vala.dev](https://vala.dev)
+More information about NeoVala is available at [https://neovala.dev](https://neovala.dev)
 
 
 ## Building NeoVala
