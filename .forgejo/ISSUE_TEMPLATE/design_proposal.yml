@@ -1,0 +1,53 @@
+name: Design proposal
+about: Propose a language, policy or compatibility decision.
+labels: ["2. RFC"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Design proposals are decided by the owning steward and the area's active
+        maintainers, by consensus. Keep this short: a clear problem and a concrete
+        design get a faster review than a long essay. Please search the tracker first.
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What problem does this solve, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design
+      description: What exactly changes? Include example `.nvala` code, command lines or file formats where they help.
+    validations:
+      required: true
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: Compatibility impact
+      description: "How does this affect existing Vala code, tools and bindings? Breaks and deprecations go in the public compatibility log with migration notes."
+      options:
+        - No impact on existing Vala code or tools
+        - Adds something new, existing code still works
+        - Deprecates existing behaviour
+        - Breaks existing Vala code or tools
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility-details
+    attributes:
+      label: Compatibility details and migration
+      description: What breaks, who is affected, and how do they migrate?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other designs you considered, including doing nothing.
+    validations:
+      required: true
+  - type: textarea
+    id: unresolved
+    attributes:
+      label: Unresolved questions
+      description: What are you unsure about, and what do you want reviewers to look at?

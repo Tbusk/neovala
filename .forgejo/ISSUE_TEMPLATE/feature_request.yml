@@ -1,0 +1,30 @@
+name: Feature request
+about: Suggest an improvement to the compiler, tools or libraries.
+labels: ["1. Feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for improvements to the compiler, `nvala`, `nvaladoc`, `nvapigen`
+        or the standard bindings. For changes to the language itself, or anything
+        that affects compatibility with Vala, use the Design proposal template.
+        Please search the tracker first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What would you like to see? A sketch of the command line, API or output is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use now, or other approaches you thought about.

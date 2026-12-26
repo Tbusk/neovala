@@ -1,0 +1,25 @@
+name: Error message improvement
+about: The compiler gives an unhelpful or misleading error message.
+labels: ["8. Wording and Messages"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: NeoVala version
+      description: "The output of `nvalac --version`."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce and observed output
+      description: "All the steps needed to get the message, with a minimal `.nvala` file."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+      description: What should the error message tell you?
+    validations:
+      required: true

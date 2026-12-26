@@ -1,0 +1,47 @@
+name: Bug report
+about: NeoVala works differently than expected.
+labels: ["1. Bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A bug is when something works differently than it is expected to.
+
+        **Search first.** Check the issue tracker, and use a title that would have made
+        your report turn up in your search.
+
+        **Include all three:** steps to reproduce, what you saw and what you expected.
+        A report without code that can be copied and run is incomplete.
+  - type: input
+    id: version
+    attributes:
+      label: NeoVala version
+      description: "The output of `nvalac --version`."
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and install method
+      description: "For example: Fedora (built from source), Windows 11 (MSYS2), macOS (Homebrew)."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce, observed behaviour and expected behaviour
+      description: "What can someone else do to see the problem, and what did you expect instead? A minimal `.nvala` file helps most."
+    validations:
+      required: true
+  - type: dropdown
+    id: upstream
+    attributes:
+      label: Does the same code behave the same way with upstream Vala (valac)?
+      description: "This helps us tell inherited bugs from NeoVala-only ones. It is fine to answer 'Not tried'."
+      options:
+        - Not tried
+        - Same behaviour with valac
+        - Works with valac
+        - Not applicable (NeoVala-only feature)
+    validations:
+      required: true
