@@ -31,14 +31,14 @@ a library, so that all compile-time information is available when generating a
 binding.</description>
 
   <homepage rdf:resource="https://vala.dev" />
-  <license rdf:resource="https://spdx.org/licenses/LGPL-2.1-or-later.html" />`
+  <license rdf:resource="https://spdx.org/licenses/LGPL-2.1-or-later.html" />
   <developer-forum rdf:resource="https://discourse.gnome.org/tag/vala" />
   <download-page rdf:resource="https://download.gnome.org/sources/vala/" />
-  <bug-database rdf:resource="https://codeberg.org/neovala/neovala/issues" />
+  <bug-database rdf:resource="https://github.com/neovala/neovala/issues" />
   <repository>
     <GitRepository>
-      <location rdf:resource="https://codeberg.org" />
-      <browse rdf:resource="https://codeberg.org/neovala/neovala" />
+      <location rdf:resource="https://github.com" />
+      <browse rdf:resource="https://github.com/neovala/neovala" />
     </GitRepository>
   </repository>
 
