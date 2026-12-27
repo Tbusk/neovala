@@ -1,5 +1,5 @@
 name: Bug report
-about: NeoVala works differently than expected.
+description: NeoVala works differently than expected.
 labels: ["1. Bug"]
 body:
   - type: markdown
