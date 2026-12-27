@@ -1,5 +1,5 @@
 name: Design proposal
-about: Propose a language, policy or compatibility decision.
+description: Propose a language, policy or compatibility decision.
 labels: ["2. RFC"]
 body:
   - type: markdown

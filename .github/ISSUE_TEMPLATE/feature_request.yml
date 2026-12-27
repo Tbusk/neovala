@@ -1,5 +1,5 @@
 name: Feature request
-about: Suggest an improvement to the compiler, tools or libraries.
+description: Suggest an improvement to the compiler, tools or libraries.
 labels: ["1. Feature"]
 body:
   - type: markdown
