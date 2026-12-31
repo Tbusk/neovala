@@ -1,0 +1,111 @@
+name: Build Check
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      # filetypes
+      - '**/*.in'
+      - '**/*.am'
+      - '**/*.sh'
+      - '**/*.m4'
+      - '**/*.ac'
+      - '**/*.common'
+      - '**/*.vala'
+      - '**/*.vapigen'
+      - '**/*.c'
+      - '**/*.h'
+      - '**/*.l'
+      - '**/*.y'
+      - '**/*.vapi'
+      - '**/*.deps'
+
+      # directories
+      - 'build-aux/**'
+      - 'ccode/**'
+      - 'codegen/**'
+      - 'compiler/**'
+      - 'contrib/**'
+      - 'doc/**'
+      - 'gee/**'
+      - 'gobject-introspection/**'
+      - 'libvaladoc/**'
+      - 'tests/**'
+      - 'vala/**'
+      - 'valadoc/**'
+      - 'vapi/**'
+      - 'vapigen/**'
+
+      # excluded directories
+      - '!.github/**'
+
+      # excluded filetypes
+      - '!**/*.md'
+      - '!**/.gitignore'
+      - '!**/*.xml'
+      - '!**/*.json'
+      - '!**/*.yml'
+      - '!**/*.h2m'
+      - '!**/*.rst'
+      - '!**/*.py'
+      - '!**/*.svg'
+      - '!**/*.png'
+      - '!**/*.css'
+      - '!**/*.js'
+      - '!**/*.woff2'
+      - '!**/*.html'
+  workflow_dispatch:
+
+    
+jobs:
+
+  build:
+    name: Build everything
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin to commit hash for v7.0.1
+
+
+      - name: Fetch required dependencies
+        shell: bash
+        run: |
+          deps=(
+            # already provided by GH Actions Ubuntu containers
+            # build-essential # gcc, glibc
+            # libtool
+            # needed to build
+            autoconf
+            autoconf-archive
+            automake
+            valac
+            flex
+            bison
+            libglib2.0-dev
+            gobject-introspection
+            # needed for valadocs
+            libgvc-dev
+            libgraphviz-dev
+          )
+
+          # -qq very quiet
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq "${deps[@]}"
+
+      - name: Build everything
+        env:
+          # https://www.man7.org/linux/man-pages/man1/gcc.1.html
+          # -O : balanced time/resources optimization
+          # -w : hide warnings
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          ./autogen.sh
+          make --quiet
+          sudo make --quiet install
+          
+          # making sure compiler can build itself
+          make bootstrap
+
