@@ -54,6 +54,9 @@ on:
       - '!**/*.js'
       - '!**/*.woff2'
       - '!**/*.html'
+
+      # Ensure workflow changes triggers itself
+      - '.github/workflows/build-check.yml'
   workflow_dispatch:
 
     
@@ -105,7 +108,7 @@ jobs:
           ./autogen.sh
           make --quiet
           sudo make --quiet install
-          
+
           # making sure compiler can build itself
           make bootstrap
 
