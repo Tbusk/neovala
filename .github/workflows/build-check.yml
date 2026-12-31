@@ -109,6 +109,6 @@ jobs:
           make --quiet
           sudo make --quiet install
 
-          # making sure compiler can build itself
+          # making sure the newly-built compiler can re-build everything
           make bootstrap
 
