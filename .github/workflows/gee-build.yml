@@ -58,4 +58,5 @@ jobs:
         run: |
           ./autogen.sh
           make -C gee --quiet
+          sudo make -C gee install --quiet 
 
