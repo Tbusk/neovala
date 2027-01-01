@@ -8,6 +8,11 @@ on:
       - 'gobject-introspection/**'
       - 'gee/**'
       - 'vala/**'
+      - 'vapi/glib-2.0.vapi'
+      - 'vapi/gobject-2.0.deps'
+      - 'vapi/gobject-2.0.vapi'
+      - 'vapi/gmodule-2.0.deps'
+      - 'vapi/gmodule-2.0.vapi'
       - '!**/.gitignore'
   workflow_dispatch:
     

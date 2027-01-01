@@ -10,6 +10,9 @@ on:
       - 'vala/**'
       - 'ccode/**'
       - 'codegen/**'
+      - 'vapi/glib-2.0.vapi'
+      - 'vapi/gobject-2.0.deps'
+      - 'vapi/gobject-2.0.vapi'
       - '!**/.gitignore'
   workflow_dispatch:
     

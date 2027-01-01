@@ -11,6 +11,12 @@ on:
       - 'ccode/**'
       - 'codegen/**'
       - 'libvaladoc/**'
+      - 'vapi/glib-2.0.vapi'
+      - 'vapi/gmodule-2.0.deps'
+      - 'vapi/gmodule-2.0.vapi'
+      - 'vapi/gobject-2.0.deps'
+      - 'vapi/gobject-2.0.vapi'
+      - 'vapi/libgvc.vapi'
       - '!**/.gitignore'
   workflow_dispatch:
     

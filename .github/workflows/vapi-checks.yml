@@ -10,6 +10,7 @@ on:
       - 'vala/**'
       - 'ccode/**'
       - 'codegen/**'
+      - 'compiler/**'
       - '!**/.gitignore'
   workflow_dispatch:
     
@@ -68,8 +69,17 @@ jobs:
           make -C codegen --quiet
           sudo make -C codegen install --quiet
 
+      - name: Set up compiler
+        run: |
+          make -C compiler --quiet
+          sudo make -C compiler install --quiet
+
       - name: Build and install
         run: |
           make -C vapi --quiet
           sudo make -C vapi install --quiet
+
+      - name: Check vapis
+        run: |
+          make -C vapi check --quiet
 

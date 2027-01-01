@@ -15,6 +15,7 @@ on:
       - 'compiler/**'
       - 'libvaladoc/**'
       - 'valadoc/**'
+      - 'vapi/**'
       - '!**/.gitignore'
   workflow_dispatch:
     
@@ -47,6 +48,12 @@ jobs:
             libgraphviz-dev
             help2man
             latexmk
+            python3-sphinx
+            python3-sphinxcontrib.devhelp
+            furo
+            texlive-latex-recommended
+            texlive-latex-extra
+            texlive-fonts-recommended
           )
 
           sudo apt-get update -qq
@@ -78,7 +85,7 @@ jobs:
       - name: Set up gobject-introspection
         run: |
           make -C gobject-introspection --quiet
-          sudo make -C gobject-introspection --quiet
+          sudo make -C gobject-introspection install --quiet
 
       - name: Set up vapigen
         run: |
@@ -104,5 +111,10 @@ jobs:
         run: |
           make -C doc --quiet
           make -C doc manpages --quiet
+          make -C doc internal-api-docs --quiet
+          make -C doc/manual html --quiet
+          make -C doc/manual devhelp --quiet
+          make -C doc/manual pdf --quiet
+
           sudo make -C doc install --quiet
 
