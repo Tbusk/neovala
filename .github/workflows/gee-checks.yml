@@ -6,7 +6,7 @@ on:
     paths:
       - '.github/workflows/gee-checks.yml'
       - 'gee/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:

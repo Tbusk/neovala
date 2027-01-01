@@ -10,8 +10,7 @@ on:
       - 'vala/**'
       - 'ccode/**'
       - 'codegen/**'
-      - 'compiler/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:

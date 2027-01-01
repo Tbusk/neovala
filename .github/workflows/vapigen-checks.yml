@@ -9,7 +9,7 @@ on:
       - 'gee/**'
       - 'vala/**'
       - 'gobject-introspection/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:
@@ -71,7 +71,7 @@ jobs:
         shell: bash
         run: |
           make -C gobject-introspection --quiet
-          sudo make -C gobject-introspection --quiet
+          sudo make -C gobject-introspection install --quiet
 
       - name: Build and install
         env:
@@ -79,5 +79,5 @@ jobs:
         shell: bash
         run: |
           make -C vapigen --quiet
-          make -C vapigen install --quiet
+          sudo make -C vapigen install --quiet
 

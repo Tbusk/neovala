@@ -14,7 +14,7 @@ on:
       - 'vapigen/**'
       - 'compiler/**'
       - 'libvaladoc/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:
@@ -102,7 +102,7 @@ jobs:
         shell: bash
         run: |
           make -C vapigen --quiet
-          make -C vapigen install --quiet
+          sudo make -C vapigen install --quiet
 
       - name: Set up compiler
         env:
@@ -118,9 +118,9 @@ jobs:
         shell: bash
         run: |
           make -C libvaladoc --quiet
-          make -C libvaladoc install --quiet
+          sudo make -C libvaladoc install --quiet
 
-      - name: Build and install valadoc and manpages
+      - name: Set up valadoc
         env:
           CFLAGS: "-O -w"
         shell: bash
@@ -128,8 +128,12 @@ jobs:
           make -C valadoc --quiet
           sudo make -C valadoc install --quiet
 
-          # build and install manpages
+      - name: Build and install valadoc and manpages
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
           make -C doc --quiet
           make -C doc manpages --quiet
-          make -C doc install --quiet
+          sudo make -C doc install --quiet
 

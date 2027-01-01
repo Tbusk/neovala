@@ -7,7 +7,7 @@ on:
       - '.github/workflows/vala-checks.yml'
       - 'vala/**'
       - 'gee/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:

@@ -11,7 +11,7 @@ on:
       - 'ccode/**'
       - 'codegen/**'
       - 'libvaladoc/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:
@@ -89,7 +89,7 @@ jobs:
         shell: bash
         run: |
           make -C libvaladoc --quiet
-          make -C libvaladoc install --quiet
+          sudo make -C libvaladoc install --quiet
 
       - name: Build and install
         env:

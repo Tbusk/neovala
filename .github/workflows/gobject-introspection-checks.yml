@@ -8,7 +8,7 @@ on:
       - 'gobject-introspection/**'
       - 'gee/**'
       - 'vala/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:
@@ -70,5 +70,5 @@ jobs:
         shell: bash
         run: |
           make -C gobject-introspection --quiet
-          sudo make -C gobject-introspection --quiet
+          sudo make -C gobject-introspection install --quiet
 

@@ -10,7 +10,7 @@ on:
       - 'vala/**'
       - 'ccode/**'
       - 'codegen/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:
@@ -88,5 +88,5 @@ jobs:
         shell: bash
         run: |
           make -C vapi --quiet
-          make -C vapi install --quiet
+          sudo make -C vapi install --quiet
 

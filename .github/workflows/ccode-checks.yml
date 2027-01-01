@@ -8,7 +8,7 @@ on:
       - 'ccode/**'
       - 'gee/**'
       - 'vala/**'
-      - '!**/gitignore'
+      - '!**/.gitignore'
   workflow_dispatch:
     
 jobs:
