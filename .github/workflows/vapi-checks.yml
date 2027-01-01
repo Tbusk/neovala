@@ -19,6 +19,8 @@ jobs:
     name: Run checks
 
     runs-on: ubuntu-latest
+    env:
+      CFLAGS: "-O -w"
 
     steps:
       - name: Check out the repository
@@ -44,48 +46,29 @@ jobs:
           sudo apt-get install -y -qq "${deps[@]}"
 
       - name: Set up configuration
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
-        run: |
-          ./autogen.sh
+        run: ./autogen.sh
 
       - name: Set up gee
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
         run: |
           make -C gee --quiet
           sudo make -C gee install --quiet
 
       - name: Set up vala
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
         run: |
           make -C vala --quiet
           sudo make -C vala install --quiet
 
       - name: Set up ccode
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
         run: |
           make -C ccode --quiet
           sudo make -C ccode install --quiet
 
       - name: Set up codegen
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
         run: |
           make -C codegen --quiet
           sudo make -C codegen install --quiet
 
       - name: Build and install
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
         run: |
           make -C vapi --quiet
           sudo make -C vapi install --quiet

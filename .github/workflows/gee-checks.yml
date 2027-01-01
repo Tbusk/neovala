@@ -16,12 +16,14 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    env:
+      CFLAGS: "-O -w"
+
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # commit hash v7.0.1 pin
 
       - name: Fetch required dependencies
-        shell: bash
         run: |
           deps=(
             autoconf
@@ -40,16 +42,9 @@ jobs:
           sudo apt-get install -y -qq "${deps[@]}"
 
       - name: Set up configuration
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
-        run: |
-          ./autogen.sh
+        run: ./autogen.sh
 
       - name: Build and install
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
         run: |
           make -C gee --quiet
           sudo make -C gee install --quiet 
