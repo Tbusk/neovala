@@ -1,13 +1,15 @@
-name: Gobject introspection build check
+name: Libvaladoc checks
 
 on:
   pull_request:
     branches: [ main ]
     paths:
-      - '.github/workflows/gobject-introspection-build.yml'
-      - 'gobject-introspection/**'
+      - '.github/workflows/libvaladoc-checks.yml'
+      - 'libvaladoc/**'
       - 'gee/**'
       - 'vala/**'
+      - 'ccode/**'
+      - 'codegen/**'
       - '!**/gitignore'
   workflow_dispatch:
     
@@ -55,7 +57,7 @@ jobs:
         run: |
           make -C gee --quiet
           sudo make -C gee install --quiet
-          
+
       - name: Set up vala
         env:
           CFLAGS: "-O -w"
@@ -64,11 +66,27 @@ jobs:
           make -C vala --quiet
           sudo make -C vala install --quiet
 
+      - name: Set up ccode
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C ccode --quiet
+          sudo make -C ccode install --quiet
+
+      - name: Set up codegen
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C codegen --quiet
+          sudo make -C codegen install --quiet
+
       - name: Build and install
         env:
           CFLAGS: "-O -w"
         shell: bash
         run: |
-          make -C gobject-introspection --quiet
-          sudo make -C gobject-introspection --quiet
+          make -C libvaladoc --quiet
+          make -C libvaladoc install --quiet
 

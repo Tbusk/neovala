@@ -1,10 +1,10 @@
-name: Codegen build check
+name: Codegen checks
 
 on:
   pull_request:
     branches: [ main ]
     paths:
-      - '.github/workflows/codegen-build.yml'
+      - '.github/workflows/codegen-checks.yml'
       - 'codegen/**'
       - 'gee/**'
       - 'vala/**'

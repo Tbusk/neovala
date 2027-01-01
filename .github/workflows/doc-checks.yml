@@ -1,15 +1,18 @@
-name: Valadoc build check
+name: Doc checks
 
 on:
   pull_request:
     branches: [ main ]
     paths:
-      - '.github/workflows/valadoc-build.yml'
-      - 'valadoc/**'
+      - '.github/workflows/doc-checks.yml'
+      - 'doc/**'
       - 'gee/**'
       - 'vala/**'
       - 'ccode/**'
       - 'codegen/**'
+      - 'gobject-introspection/**'
+      - 'vapigen/**'
+      - 'compiler/**'
       - 'libvaladoc/**'
       - '!**/gitignore'
   workflow_dispatch:
@@ -39,6 +42,8 @@ jobs:
             gobject-introspection
             libgvc-dev
             libgraphviz-dev
+            help2man
+            latexmk
           )
 
           sudo apt-get update -qq
@@ -83,6 +88,30 @@ jobs:
           make -C codegen --quiet
           sudo make -C codegen install --quiet
 
+      - name: Set up gobject-introspection
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C gobject-introspection --quiet
+          sudo make -C gobject-introspection --quiet
+
+      - name: Set up vapigen
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C vapigen --quiet
+          make -C vapigen install --quiet
+
+      - name: Set up compiler
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C compiler --quiet
+          sudo make -C compiler install --quiet
+
       - name: Set up libvaladoc
         env:
           CFLAGS: "-O -w"
@@ -91,11 +120,16 @@ jobs:
           make -C libvaladoc --quiet
           make -C libvaladoc install --quiet
 
-      - name: Build and install
+      - name: Build and install valadoc and manpages
         env:
           CFLAGS: "-O -w"
         shell: bash
         run: |
           make -C valadoc --quiet
           sudo make -C valadoc install --quiet
+
+          # build and install manpages
+          make -C doc --quiet
+          make -C doc manpages --quiet
+          make -C doc install --quiet
 

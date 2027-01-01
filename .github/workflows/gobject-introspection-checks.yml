@@ -1,12 +1,13 @@
-name: Vala build check
+name: Gobject introspection checks
 
 on:
   pull_request:
     branches: [ main ]
     paths:
-      - '.github/workflows/vala-build.yml'
-      - 'vala/**'
+      - '.github/workflows/gobject-introspection-checks.yml'
+      - 'gobject-introspection/**'
       - 'gee/**'
+      - 'vala/**'
       - '!**/gitignore'
   workflow_dispatch:
     
@@ -37,7 +38,6 @@ jobs:
             libgraphviz-dev
           )
 
-          # -qq very quiet
           sudo apt-get update -qq
           sudo apt-get install -y -qq "${deps[@]}"
 
@@ -55,12 +55,20 @@ jobs:
         run: |
           make -C gee --quiet
           sudo make -C gee install --quiet
-
-      - name: Build and install
+          
+      - name: Set up vala
         env:
           CFLAGS: "-O -w"
         shell: bash
         run: |
           make -C vala --quiet
           sudo make -C vala install --quiet
+
+      - name: Build and install
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C gobject-introspection --quiet
+          sudo make -C gobject-introspection --quiet
 

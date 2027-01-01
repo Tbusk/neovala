@@ -1,15 +1,13 @@
-name: Vapi build check
+name: CCode checks
 
 on:
   pull_request:
     branches: [ main ]
     paths:
-      - '.github/workflows/vapi-build.yml'
-      - 'vapi/**'
+      - '.github/workflows/ccode-checks.yml'
+      - 'ccode/**'
       - 'gee/**'
       - 'vala/**'
-      - 'ccode/**'
-      - 'codegen/**'
       - '!**/gitignore'
   workflow_dispatch:
     
@@ -66,27 +64,11 @@ jobs:
           make -C vala --quiet
           sudo make -C vala install --quiet
 
-      - name: Set up ccode
+      - name: Build and install
         env:
           CFLAGS: "-O -w"
         shell: bash
         run: |
           make -C ccode --quiet
           sudo make -C ccode install --quiet
-
-      - name: Set up codegen
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
-        run: |
-          make -C codegen --quiet
-          sudo make -C codegen install --quiet
-
-      - name: Build and install
-        env:
-          CFLAGS: "-O -w"
-        shell: bash
-        run: |
-          make -C vapi --quiet
-          make -C vapi install --quiet
 

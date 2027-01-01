@@ -1,11 +1,15 @@
-name: Gee build check
+name: Vapi checks
 
 on:
   pull_request:
     branches: [ main ]
     paths:
-      - '.github/workflows/gee-build.yml'
+      - '.github/workflows/vapi-checks.yml'
+      - 'vapi/**'
       - 'gee/**'
+      - 'vala/**'
+      - 'ccode/**'
+      - 'codegen/**'
       - '!**/gitignore'
   workflow_dispatch:
     
@@ -46,11 +50,43 @@ jobs:
         run: |
           ./autogen.sh
 
-      - name: Build and install
+      - name: Set up gee
         env:
           CFLAGS: "-O -w"
         shell: bash
         run: |
           make -C gee --quiet
-          sudo make -C gee install --quiet 
+          sudo make -C gee install --quiet
+
+      - name: Set up vala
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C vala --quiet
+          sudo make -C vala install --quiet
+
+      - name: Set up ccode
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C ccode --quiet
+          sudo make -C ccode install --quiet
+
+      - name: Set up codegen
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C codegen --quiet
+          sudo make -C codegen install --quiet
+
+      - name: Build and install
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
+          make -C vapi --quiet
+          make -C vapi install --quiet
 
