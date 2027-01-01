@@ -13,8 +13,8 @@ on:
     
 jobs:
 
-  build:
-    name: Build and install
+  check:
+    name: Run Checks
 
     runs-on: ubuntu-latest
 

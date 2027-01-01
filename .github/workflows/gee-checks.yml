@@ -11,8 +11,8 @@ on:
     
 jobs:
 
-  build:
-    name: Build and install
+  check:
+    name: Run checks
 
     runs-on: ubuntu-latest
 
