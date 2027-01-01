@@ -14,6 +14,7 @@ on:
       - 'vapigen/**'
       - 'compiler/**'
       - 'libvaladoc/**'
+      - 'valadoc/**'
       - '!**/.gitignore'
   workflow_dispatch:
     
