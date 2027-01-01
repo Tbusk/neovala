@@ -37,7 +37,6 @@ jobs:
             libgraphviz-dev
           )
 
-          # -qq very quiet
           sudo apt-get update -qq
           sudo apt-get install -y -qq "${deps[@]}"
 
