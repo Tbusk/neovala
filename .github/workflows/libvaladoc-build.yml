@@ -4,33 +4,30 @@ on:
   pull_request:
     branches: [ main ]
     paths:
-      # directories
-      - 'libvaladoc/**'
-
-      # Ensure workflow changes triggers itself
       - '.github/workflows/libvaladoc-build.yml'
+      - 'libvaladoc/**'
+      - 'gee/**'
+      - 'vala/**'
+      - 'ccode/**'
+      - 'codegen/**'
+      - '!**/gitignore'
   workflow_dispatch:
     
 jobs:
 
   build:
-    name: Build and install libvaladoc check
+    name: Build and install
 
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin to commit hash for v7.0.1
-
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # commit hash v7.0.1 pin
 
       - name: Fetch required dependencies
         shell: bash
         run: |
           deps=(
-            # already provided by GH Actions Ubuntu containers
-            # build-essential # gcc, glibc
-            # libtool
-            # needed to build
             autoconf
             autoconf-archive
             automake
@@ -39,35 +36,57 @@ jobs:
             bison
             libglib2.0-dev
             gobject-introspection
-            # needed for valadocs
             libgvc-dev
             libgraphviz-dev
           )
 
-          # -qq very quiet
           sudo apt-get update -qq
           sudo apt-get install -y -qq "${deps[@]}"
 
-      - name: Build and install libvaladoc
+      - name: Set up configuration
         env:
-          # https://www.man7.org/linux/man-pages/man1/gcc.1.html
-          # -O : balanced time/resources optimization
-          # -w : hide warnings
           CFLAGS: "-O -w"
         shell: bash
         run: |
           ./autogen.sh
 
+      - name: Set up gee
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
           make -C gee --quiet
           sudo make -C gee install --quiet
+
+      - name: Set up vala
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
           make -C vala --quiet
           sudo make -C vala install --quiet
+
+      - name: Set up ccode
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
           make -C ccode --quiet
           sudo make -C ccode install --quiet
 
+      - name: Set up codegen
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
           make -C codegen --quiet
           sudo make -C codegen install --quiet
 
+      - name: Build and install
+        env:
+          CFLAGS: "-O -w"
+        shell: bash
+        run: |
           make -C libvaladoc --quiet
           make -C libvaladoc install --quiet
 
